@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phrasal Verbs | MK English Expressions</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .pagination { display:flex; justify-content:center; gap:10px; margin-top:30px; flex-wrap:wrap; }
+    .pagination button { width:35px; height:35px; border-radius:50%; border:none; background:#fff; color:#b25fff; font-weight:600; cursor:pointer; transition:0.3s; box-shadow:0 3px 8px rgba(0,0,0,0.2);}
+    .pagination button.active, .pagination button:hover { background:#ff6ec7; color:#fff; transform:scale(1.1); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo"><a href="index.html">MK English Expressions</a></h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="advanced.html" class="nav-btn">Advanced Expressions</a></li>
+        <li><a href="slangs.html" class="nav-btn">Slangs</a></li>
+        <li><a href="phrasal.html" class="nav-btn active">Phrasal Verbs</a></li>
+      </ul>
+    </nav>
+    <div class="contact-area">
+      <input type="text" placeholder="Search..." class="search-input" />
+      <a href="mailto:youremail@example.com" class="email-link">📧 Contact</a>
+    </div>
+  </header>
+
+  <section class="page-content">
+    <h2>Phrasal Verbs</h2>
+    <p>Explore phrasal verbs avançados usados em conversas formais e informais, essenciais para níveis B1-C2.</p>
+
+    <div class="expressions-list" id="expressions-container"></div>
+    <div class="pagination" id="pagination-container"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 MK English Expressions — Developed by Asslamo Abubacar</p>
+    <p>📧 asslamofaquira@example.com</p>
+  </footer>
+
+  <script>
+    const expressions = [
+      { title: "Bring up", meaning: "Mention a topic.", example: "She brought up an interesting idea in the meeting." },
+      { title: "Call off", meaning: "Cancel something.", example: "They called off the event due to rain." },
+      { title: "Carry on", meaning: "Continue doing something.", example: "Carry on with your work." },
+      { title: "Come across", meaning: "Find by chance.", example: "I came across an old photo today." },
+      { title: "Cut down on", meaning: "Reduce consumption.", example: "I’m trying to cut down on sugar." },
+      { title: "Drop by", meaning: "Visit informally.", example: "I’ll drop by your place later." },
+      { title: "Figure out", meaning: "Understand or solve.", example: "I can’t figure out this problem." },
+      { title: "Get along with", meaning: "Have a good relationship.", example: "She gets along with everyone." },
+      { title: "Get over", meaning: "Recover from something.", example: "It took him a while to get over the flu." },
+      { title: "Give up", meaning: "Stop trying.", example: "Never give up on your dreams." },
+      { title: "Go through", meaning: "Experience something.", example: "She went through a tough time." },
+      { title: "Look after", meaning: "Take care of.", example: "He looks after his little sister." },
+      { title: "Look forward to", meaning: "Anticipate with pleasure.", example: "I’m looking forward to the trip." },
+      { title: "Make up", meaning: "Invent or reconcile.", example: "She made up an excuse." },
+      { title: "Pick up", meaning: "Learn or collect.", example: "He picked up Spanish quickly." },
+      { title: "Put off", meaning: "Delay or postpone.", example: "Don’t put off your homework." },
+      { title: "Run into", meaning: "Meet unexpectedly.", example: "I ran into an old friend." },
+      { title: "Set up", meaning: "Arrange or organize.", example: "They set up a meeting for Monday." },
+      { title: "Take after", meaning: "Resemble a family member.", example: "He takes after his father." },
+      { title: "Take off", meaning: "Leave the ground / become successful.", example: "The plane took off on time." },
+      { title: "Turn down", meaning: "Refuse an offer.", example: "She turned down the invitation." },
+      { title: "Turn up", meaning: "Appear unexpectedly.", example: "He turned up at the party." },
+      { title: "Work out", meaning: "Exercise / find a solution.", example: "Everything will work out in the end." },
+      { title: "Break down", meaning: "Stop functioning / collapse.", example: "The car broke down on the highway." },
+      { title: "Bring about", meaning: "Cause something to happen.", example: "The new law brought about changes." },
+      { title: "Call on", meaning: "Visit or request help.", example: "The teacher called on me to answer." },
+      { title: "Come up with", meaning: "Think of an idea.", example: "She came up with a brilliant plan." },
+      { title: "Get rid of", meaning: "Eliminate something.", example: "I want to get rid of old clothes." },
+      { title: "Hold on", meaning: "Wait / resist.", example: "Hold on, I’ll be right there." },
+      { title: "Look into", meaning: "Investigate.", example: "They are looking into the problem." }
+    ];
+
+    const expressionsPerPage = 6;
+    let currentPage = 1;
+    const totalPages = Math.ceil(expressions.length / expressionsPerPage);
+
+    const container = document.getElementById("expressions-container");
+    const paginationContainer = document.getElementById("pagination-container");
+
+    function showPage(page) {
+      container.innerHTML = "";
+      const start = (page - 1) * expressionsPerPage;
+      const end = start + expressionsPerPage;
+      const pageExpressions = expressions.slice(start, end);
+
+      pageExpressions.forEach(exp => {
+        const card = document.createElement("div");
+        card.className = "expression-card";
+        card.innerHTML = `<h3>${exp.title}</h3><p><strong>Meaning:</strong> ${exp.meaning}</p><p><strong>Example:</strong> ${exp.example}</p>`;
+        container.appendChild(card);
+      });
+
+      updatePagination();
+    }
+
+    function updatePagination() {
+      paginationContainer.innerHTML = "";
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.innerText = i;
+        if (i === currentPage) btn.classList.add("active");
+        btn.addEventListener("click", () => { currentPage = i; showPage(currentPage); });
+        paginationContainer.appendChild(btn);
+      }
+      const nextBtn = document.createElement("button");
+      nextBtn.innerText = "»";
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) { currentPage++; showPage(currentPage); }
+      });
+      paginationContainer.appendChild(nextBtn);
+    }
+
+    showPage(currentPage);
+  </script>
+</body>
+</html>

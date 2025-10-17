@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK English Expressions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+  body { font-family: 'Poppins', sans-serif; margin:0; padding:0; background:#f0f4f8; color:#333; overflow-x:hidden; perspective:1000px;}
+  header { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+  .logo a { text-decoration:none; font-weight:700; font-size:1.6rem; color:#ff6ec7; }
+  nav ul { display:flex; list-style:none; gap:25px; margin:0; padding:0; }
+  nav ul li a { text-decoration:none; color:#333; font-weight:600; transition:0.3s; }
+  nav ul li a:hover, nav ul li a.active { color:#ff6ec7; }
+
+  .search-container { display:flex; justify-content:center; gap:15px; padding:20px 0; background:#e0e8f5; position:sticky; top:70px; z-index:99; border-bottom:1px solid #ccc; border-radius:0 0 20px 20px; }
+  .search-container input { padding:12px 20px; border-radius:50px; border:none; outline:none; width:220px; }
+  .search-container button { padding:12px 25px; border-radius:50px; border:none; background:#ff6ec7; color:white; font-weight:600; cursor:pointer; transition:0.3s; }
+  .search-container button:hover { background:#b25fff; transform:scale(1.05); }
+  .other-categories { position:relative; display:inline-block; }
+  .other-menu { display:none; position:absolute; top:50px; left:0; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.2); border-radius:12px; overflow:hidden; width:180px; }
+  .other-menu a { display:block; padding:12px 20px; text-decoration:none; color:#333; font-weight:600; transition:0.3s; }
+  .other-menu a:hover { background:#ff6ec7; color:#fff; }
+
+  .hero { display:flex; justify-content:center; align-items:flex-start; padding:60px 50px; background:linear-gradient(135deg,#ff6ec7,#5a8dee); color:#fff; flex-wrap:wrap; position:relative; overflow:hidden; }
+  .hero-left { flex:1; max-width:450px; }
+
+  .hero-left h1 { font-size:2.5rem; margin-bottom:20px; }
+  .hero-left p { font-size:1.2rem; margin-bottom:20px; }
+
+  .intro-message {
+    background: rgba(255,255,255,0.9);
+    color: #333;
+    padding: 20px 25px;
+    border-radius: 20px;
+    max-width: 450px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-weight:500;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .expression-card { background:#fff; color:#333; padding:20px 25px; border-radius:20px; box-shadow:0 6px 18px rgba(0,0,0,0.1); max-width:400px; margin-bottom:20px; transition: opacity 0.8s ease-in-out; }
+  .expression-card h3 { margin:0 0 10px 0; font-size:1.1rem; font-weight:700; color:#ff6ec7; }
+  .expression-card p { margin:4px 0; font-size:1rem; }
+  .expression-card p strong { font-weight:700; }
+
+  .motivational { margin-top:20px; font-size:1rem; font-style:italic; color:#fff; }
+
+  .categories { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:25px; padding:40px 20px; max-width:1000px; margin:0 auto; }
+  .category-card { background:#fff; padding:25px; border-radius:20px; text-align:center; font-weight:600; color:#333; cursor:pointer; transition:0.3s; box-shadow:0 6px 18px rgba(0,0,0,0.1); }
+  .category-card:hover { transform:scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+  .category-card h3 { margin-bottom:15px; font-size:1.3rem; color:#ff6ec7; }
+  .category-card p { font-size:0.95rem; }
+
+  footer { text-align:center; padding:20px; background:#fff; box-shadow:0 -2px 6px rgba(0,0,0,0.1); margin-top:50px; }
+
+  .contact-fixed { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; }
+  .contact-fixed a { display:flex; align-items:center; gap:8px; text-decoration:none; color:white; padding:10px 16px; border-radius:50px; font-weight:600; font-size:0.95rem; transition:0.3s; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+  .contact-fixed a.whatsapp { background-color:#25D366; }
+  .contact-fixed a.email { background-color:#ff6ec7; }
+  .contact-fixed a:hover { transform:translateY(-2px) scale(1.05); opacity:0.95; box-shadow:0 6px 14px rgba(0,0,0,0.25); }
+
+  .start-btn { display:block; margin:40px auto 20px auto; background:#ff6ec7; color:white; padding:12px 25px; border:none; border-radius:50px; font-weight:600; font-size:1.2rem; cursor:pointer; transition:0.3s; }
+  .start-btn:hover { background:#b25fff; transform:scale(1.05); }
+
+  /* ANIMAÇÕES LATERAIS */
+  .floating-bubbles { position: absolute; top:0; width: 60px; height: 100%; pointer-events:none; z-index:0; }
+  .floating-bubbles.left { left:0; }
+  .floating-bubbles.right { right:0; }
+
+  /* Bolhas animadas subindo automaticamente */
+  .bubble {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    opacity: 0.7;
+    animation: floatUp linear infinite;
+  }
+  .bubble:nth-child(1) { animation-duration: 8s; left:10px; background:#ff6ec7;}
+  .bubble:nth-child(2) { animation-duration: 10s; left:30px; background:#5a8dee;}
+  .bubble:nth-child(3) { animation-duration: 12s; left:50px; background:#00cfcf;}
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity:0.7; }
+    50% { opacity:1; }
+    100% { transform: translateY(-1000px); opacity:0; }
+  }
+
+  /* Ícones flutuantes contínuos */
+  .floating-icon {
+    position:absolute;
+    font-size: 22px;
+    color: rgba(255,255,255,0.5);
+    animation: iconFloat 6s ease-in-out infinite alternate;
+  }
+  @keyframes iconFloat {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg);}
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="logo"><a href="index.html">MK English Expressions</a></h1>
+  <nav>
+    <ul>
+      <li><a href="advanced.html">Advanced Expressions</a></li>
+      <li><a href="slangs.html">Slangs</a></li>
+      <li><a href="phrasal.html">Phrasal Verbs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search expression...">
+  <button id="searchBtn">Search</button>
+  <div class="other-categories">
+    <button id="otherBtn">Other Categories ▼</button>
+    <div class="other-menu" id="otherMenu">
+      <a href="formal.html">Formal Expressions</a>
+      <a href="informal.html">Informal Expressions</a>
+      <a href="everyday.html">Everyday Expressions</a>
+    </div>
+  </div>
+</div>
+
+<!-- Bolhas e ícones flutuantes laterais -->
+<div class="floating-bubbles left">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <i class="fas fa-book floating-icon"></i>
+</div>
+<div class="floating-bubbles right">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <i class="fas fa-globe floating-icon"></i>
+</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1>Boost Your English Skills!</h1>
+    <p>Explore advanced expressions, slangs, and phrasal verbs to sound like a native speaker.</p>
+
+    <div class="intro-message">
+      <p>Welcome to MK English Expressions! Explore advanced expressions, slangs, and phrasal verbs to improve your English and sound like a native speaker. Start learning, get inspired, and practice daily!</p>
+    </div>
+
+    <div class="expression-card" id="expressionCard">
+      <h3>Expression: <span id="exprText">Hang out</span></h3>
+      <p><strong>Meaning:</strong> <span id="exprMeaning">To spend time relaxing</span></p>
+      <p><strong>Example:</strong> <span id="exprExample">"Let's hang out at the mall this weekend."</span></p>
+    </div>
+
+    <div class="motivational">
+      <p id="motivationalText">Did you know? Native speakers use over 1,000 common phrasal verbs.</p>
+    </div>
+
+    <button class="start-btn" onclick="window.location.href='advanced.html'">Start Learning</button>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="category-card" onclick="window.location.href='advanced.html'">
+    <h3>Advanced Expressions</h3>
+    <p>Explore B1-C2 level expressions to sound more fluent and natural.</p>
+  </div>
+  <div class="category-card" onclick="window.location.href='slangs.html'">
+    <h3>Slangs</h3>
+    <p>Discover popular informal words and phrases used by native speakers.</p>
+  </div>
+  <div class="category-card" onclick="window.location.href='phrasal.html'">
+    <h3>Phrasal Verbs</h3>
+    <p>Learn common phrasal verbs and their meanings with examples.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 MK English Expressions — Developed by Asslamo Abubacar
+    |   asslamofaquira@gmail.com
+  </p>
+</footer>
+
+<div class="contact-fixed">
+  <a href="#" class="whatsapp" onclick="window.open('https://wa.me/258873325123?text=Hello! I would like to know more about MK English Expressions.', '_blank')"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <a href="#" class="email" onclick="window.open('mailto:asslamofaquira@gmail.com?subject=Contact MK English Expressions&body=Hello! I would like to know more about MK English Expressions.', '_blank')"><i class="fas fa-envelope"></i> Email</a>
+</div>
+
+<script>
+  // Other Categories menu toggle
+  const otherBtn = document.getElementById('otherBtn');
+  const otherMenu = document.getElementById('otherMenu');
+  otherBtn.addEventListener('click', () => {
+    otherMenu.style.display = otherMenu.style.display === 'block' ? 'none' : 'block';
+  });
+  document.addEventListener('click', function(event) {
+    if (!otherBtn.contains(event.target) && !otherMenu.contains(event.target)) {
+      otherMenu.style.display = 'none';
+    }
+  });
+
+  // Search feature básico
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const term = document.getElementById('searchInput').value.toLowerCase();
+    if(!term) return alert("Please enter a search term");
+    alert("Search feature coming soon! You searched for: " + term);
+  });
+
+  // Expressões rotativas com fade (20 expressões)
+  const expressions = [
+    {expr:"Hang out", meaning:"To spend time relaxing", example:"Let's hang out at the mall this weekend."},
+    {expr:"Break the ice", meaning:"To start a conversation", example:"He told a joke to break the ice."},
+    {expr:"Hit the books", meaning:"To study hard", example:"I need to hit the books for my exam."},
+    {expr:"Piece of cake", meaning:"Something very easy", example:"The test was a piece of cake."},
+    {expr:"Call it a day", meaning:"Stop working for the day", example:"Let's call it a day and continue tomorrow."},
+    {expr:"Under the weather", meaning:"Feeling sick", example:"I'm feeling under the weather today."},
+    {expr:"Bite the bullet", meaning:"To face a difficult situation", example:"I'll bite the bullet and finish the project."},
+    {expr:"Back to square one", meaning:"Start over again", example:"After the mistake, we are back to square one."},
+    {expr:"Costs an arm and a leg", meaning:"Very expensive", example:"That car costs an arm and a leg."},
+    {expr:"Let the cat out of the bag", meaning:"Reveal a secret", example:"He let the cat out of the bag by accident."},
+    {expr:"Hit the sack", meaning:"Go to sleep", example:"I'm tired, time to hit the sack."},
+    {expr:"Once in a blue moon", meaning:"Very rarely", example:"I visit them once in a blue moon."},
+    {expr:"Spill the beans", meaning:"Reveal secret information", example:"She spilled the beans about the surprise."},
+    {expr:"Take it with a grain of salt", meaning:"Not completely believe something", example:"Take his advice with a grain of salt."},
+    {expr:"Burn the midnight oil", meaning:"Work late into the night", example:"She burned the midnight oil studying for exams."},
+    {expr:"Cut corners", meaning:"Do something badly to save time or money", example:"They cut corners to finish the project."},
+    {expr:"Speak of the devil", meaning:"When a person appears you were talking about", example:"Speak of the devil, here he comes!"},
+    {expr:"Break a leg", meaning:"Good luck", example:"Break a leg at your performance."},
+    {expr:"Hit the nail on the head", meaning:"Describe exactly what is causing a situation", example:"You hit the nail on the head with that answer."},
+    {expr:"Go the extra mile", meaning:"Do more than what is expected", example:"She always goes the extra mile for her clients."}
+  ];
+  let currentExpr = 0;
+  function rotateExpressionFade() {
+    const card = document.getElementById('expressionCard');
+    card.style.opacity = 0;
+    setTimeout(() => {
+      const expr = expressions[currentExpr];
+      document.getElementById('exprText').textContent = expr.expr;
+      document.getElementById('exprMeaning').textContent = expr.meaning;
+      document.getElementById('exprExample').textContent = expr.example;
+      card.style.opacity = 1;
+      currentExpr = (currentExpr + 1) % expressions.length;
+    }, 500);
+  }
+  setInterval(rotateExpressionFade, 5000);
+
+  // Movimento de parallax nas bolhas e ícones
+  document.addEventListener('mousemove', e => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const xNorm = (e.clientX/w - 0.5) * 30;
+    const yNorm = (e.clientY/h - 0.5) * 30;
+    document.querySelectorAll('.bubble').forEach((b, i) => {
+      const speed = (i+1)/3;
+      b.style.transform += ` translateX(${xNorm*speed}px) translateY(${yNorm*speed}px)`;
+    });
+    document.querySelectorAll('.floating-icon').forEach((icon) => {
+      icon.style.transform = `rotate(${xNorm*2}deg) scale(${1 + yNorm*0.01})`;
+    });
+  });
+</script>
+</body>
+</html>

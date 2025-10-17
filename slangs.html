@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slangs | MK English Expressions</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .pagination { display:flex; justify-content:center; gap:10px; margin-top:30px; flex-wrap:wrap; }
+    .pagination button { width:35px; height:35px; border-radius:50%; border:none; background:#fff; color:#b25fff; font-weight:600; cursor:pointer; transition:0.3s; box-shadow:0 3px 8px rgba(0,0,0,0.2);}
+    .pagination button.active, .pagination button:hover { background:#ff6ec7; color:#fff; transform:scale(1.1); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo"><a href="index.html">MK English Expressions</a></h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="advanced.html" class="nav-btn">Advanced Expressions</a></li>
+        <li><a href="slangs.html" class="nav-btn active">Slangs</a></li>
+        <li><a href="phrasal.html" class="nav-btn">Phrasal Verbs</a></li>
+      </ul>
+    </nav>
+    <div class="contact-area">
+      <input type="text" placeholder="Search..." class="search-input" />
+      <a href="mailto:asslamofaquira@gmail.com" class="email-link">📧 Contact</a>
+    </div>
+  </header>
+
+  <section class="page-content">
+    <h2>Slangs</h2>
+    <p>Descubra gírias usadas por falantes nativos em conversas informais, filmes e redes sociais.</p>
+
+    <div class="expressions-list" id="expressions-container"></div>
+    <div class="pagination" id="pagination-container"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 MK English Expressions — Developed by Asslamo Abubacar</p>
+    <p>📧 asslamofaquira@example.com</p>
+  </footer>
+
+  <script>
+    const expressions = [
+      { title: "Cool", meaning: "Great or impressive.", example: "That movie was really cool!" },
+      { title: "Hang out", meaning: "Spend time together.", example: "Do you want to hang out this weekend?" },
+      { title: "Bummer", meaning: "A disappointment.", example: "Missing the concert was a real bummer." },
+      { title: "Crash", meaning: "Sleep or stay somewhere temporarily.", example: "I can crash at your place tonight." },
+      { title: "Couch potato", meaning: "Someone lazy who watches TV all day.", example: "Don't be a couch potato, go outside!" },
+      { title: "Epic", meaning: "Extremely impressive.", example: "That game was epic!" },
+      { title: "Bail", meaning: "Leave suddenly.", example: "He had to bail on the party." },
+      { title: "No sweat", meaning: "No problem.", example: "Thanks for helping me—no sweat!" },
+      { title: "Hit me up", meaning: "Contact me.", example: "Hit me up when you get home." },
+      { title: "Legit", meaning: "Genuine or real.", example: "This offer is totally legit." },
+      { title: "Throw shade", meaning: "Insult subtly.", example: "She was throwing shade at her ex." },
+      { title: "YOLO", meaning: "You only live once.", example: "I booked the trip—YOLO!" },
+      { title: "Savage", meaning: "Bold or ruthless in a cool way.", example: "That comeback was savage!" },
+      { title: "Lit", meaning: "Amazing or exciting.", example: "The party was lit!" },
+      { title: "Salty", meaning: "Annoyed or bitter.", example: "He’s still salty about losing the game." },
+      { title: "Throw down", meaning: "Fight or compete.", example: "They were ready to throw down on the court." },
+      { title: "Low-key", meaning: "Not obvious or slightly.", example: "I’m low-key excited about the trip." },
+      { title: "High-key", meaning: "Very obvious.", example: "I high-key love that show." },
+      { title: "Shook", meaning: "Surprised or shocked.", example: "I was shook by the news!" },
+      { title: "Cram", meaning: "Study intensively in short time.", example: "I need to cram for tomorrow’s test." },
+      { title: "On fleek", meaning: "Perfectly styled or done.", example: "Her makeup is on fleek." },
+      { title: "Ghost", meaning: "Disappear suddenly, ignore someone.", example: "He ghosted me after our date." },
+      { title: "Slay", meaning: "Do something exceptionally well.", example: "She slayed the performance!" },
+      { title: "Basic", meaning: "Unoriginal or mainstream.", example: "Pumpkin spice lattes are so basic." },
+      { title: "Woke", meaning: "Aware of social issues.", example: "He’s really woke about environmental problems." },
+      { title: "AF", meaning: "As f*** (emphasis).", example: "I’m tired AF today." },
+      { title: "Sick", meaning: "Awesome or impressive.", example: "That trick was sick!" },
+      { title: "Flex", meaning: "Show off.", example: "He loves to flex his new car." },
+      { title: "Tea", meaning: "Gossip or news.", example: "Spill the tea!" },
+      { title: "Squad", meaning: "A close group of friends.", example: "I’m going to the concert with my squad." }
+    ];
+
+    const expressionsPerPage = 6;
+    let currentPage = 1;
+    const totalPages = Math.ceil(expressions.length / expressionsPerPage);
+
+    const container = document.getElementById("expressions-container");
+    const paginationContainer = document.getElementById("pagination-container");
+
+    function showPage(page) {
+      container.innerHTML = "";
+      const start = (page - 1) * expressionsPerPage;
+      const end = start + expressionsPerPage;
+      const pageExpressions = expressions.slice(start, end);
+
+      pageExpressions.forEach(exp => {
+        const card = document.createElement("div");
+        card.className = "expression-card";
+        card.innerHTML = `<h3>${exp.title}</h3><p><strong>Meaning:</strong> ${exp.meaning}</p><p><strong>Example:</strong> ${exp.example}</p>`;
+        container.appendChild(card);
+      });
+
+      updatePagination();
+    }
+
+    function updatePagination() {
+      paginationContainer.innerHTML = "";
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.innerText = i;
+        if (i === currentPage) btn.classList.add("active");
+        btn.addEventListener("click", () => { currentPage = i; showPage(currentPage); });
+        paginationContainer.appendChild(btn);
+      }
+      const nextBtn = document.createElement("button");
+      nextBtn.innerText = "»";
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) { currentPage++; showPage(currentPage); }
+      });
+      paginationContainer.appendChild(nextBtn);
+    }
+
+    showPage(currentPage);
+  </script>
+</body>
+</html>
